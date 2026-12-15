@@ -1,0 +1,292 @@
+/**
+ * @name Translucence
+ * @version 2.0.0
+ * @description A translucent/frosted glass Discord theme
+ * @author n4codex
+ *
+ * @website https://github.com/n4codex
+ * @source https://github.com/CapnKitten/BetterDiscord/blob/master/Themes/Translucence/css/source.css
+ * @donate https://paypal.me/capnkitten
+ * @invite jzJkA6Z
+ */
+
+@import url(source.css);
+
+:root {
+	/* APP ELEMENTS */
+	--app-bg: url(https://cdn.discordapp.com/attachments/1494066779113132085/1582484143353368717/MacBookWallpaper.png?ex=6b22eab4&is=6b219934&hm=19cfa158c2a2f664c03602a09e00ead4d21e4dcaef050490878bb258aaa8fcac&);
+	--app-blur: 6px;
+	--app-margin: 24px;
+	--app-radius: 8px;
+
+	/* ACCENT HSL AND TEXT COLOR SETTINGS */
+	--accent-hue: 0;
+    --accent-saturation: 0%;
+    --accent-lightness: 72%;
+	--accent-opacity: 0.8;
+	--accent-text-color: hsl(0,0%,0%);
+
+	/* SIDEBARS AND CHAT AREA COLOR SETTINGS */
+	--sidebar-color: hsl(0,0%,0%,0.2);
+	--main-content-color: hsl(0,0%,0%,0.15);
+
+	/* MESSAGE SETTINGS */
+	--message-color: hsl(0,0%,0%,0.19);
+    --message-color-hover: hsl(0,0%,0%,0.28);
+	--message-radius: 18px;
+	--message-padding-top: 8px;
+	--message-padding-side: 8px;
+
+	/* REPLY HSL COLOR SETTINGS */
+	--reply-hue: 328;
+    --reply-saturation: 79%;
+    --reply-lightness: 64%;
+	--reply-opacity: 1;
+
+	/* TEXTAREA SETTINGS */
+	--textarea-color: 255,255,255;
+    --textarea-alpha: 0.125;
+    --textarea-alpha-focus: 0.165;
+	--textarea-text-color: hsl(0,0%,100%);
+	--textarea-radius: 28px;
+
+	/* CARD SETTINGS */
+	--card-color: hsl(0,0%,100%,0.14);
+    --card-color-hover: hsl(0,0%,100%,0.18);
+    --card-color-select: hsl(0,0%,100%,0.21);
+	--card-radius: 18px;
+
+	/* BUTTON SETTINGS */
+	--button-height: 32px;
+	--button-padding: 16px;
+	--button-action-color: hsl(0,0%,0%);
+	--button-radius: 16px;
+
+	/* POPOUT SETTINGS */
+    --popout-color: hsl(0,0%,0%,0.3);
+    --popout-blur: 6px;
+    --popout-radius: 18px;
+    --popout-shadow: 0 20px 40px hsl(0,0%,0%,0.44);
+    --popout-shadow-border: inset 0 1px 1px hsl(0,100%,100%,0.35), inset 0 -1px 2px hsl(0,0%,0%,0.25), inset 0 0 0 1px hsl(0,100%,100%,0.04); /* Set this variable to none to remove the popout liquid glass border */
+
+	/* LIQUID GLASS SETTINGS */
+	--light-angle: 40deg;
+
+	/* Remove the opening and closing comment brackets to remove the liquid glass shadow */
+	/*--liquid-glass-shadow: none;*/
+}
+
+@supports (color: color-mix(in lch, red, blue)) {
+	.theme-dark {
+		/* TEXT COLOR SETTINGS */
+		--text-primary: hsl(0,0%,100%);
+		--text-secondary: hsl(0,0%,77%);
+		--text-default: hsl(0,0%,86%);
+		--text-muted: hsl(0,0%,72%);
+		--channels-default: hsl(0,0%,73%);
+		--channel-icon: hsl(0,0%,73%);
+		--text-strong: hsl(0,0%,100%);
+
+		/* ICON COLOR SETTINGS */
+		--icon-primary: hsl(0,0%,96%);
+		--icon-secondary: hsl(0,0%,84%);
+		--icon-tertiary: hsl(0,0%,71%);
+
+		/* INTERACTIVE COLOR SETTINGS */
+		--interactive-normal: hsl(0,0%,79%);
+		--interactive-hover: hsl(0,0%,91%);
+		--interactive-active: hsl(0,0%,100%);
+		--interactive-muted: hsl(0,0%,43%);
+
+		/* BACKGROUND MODIFIER SETTINGS */
+		--background-modifier-hover: hsl(0,0%,100%,0.075);
+		--background-modifier-active: hsl(0,0%,100%,0.1);
+		--background-modifier-selected: hsl(0,0%,100%,0.125);
+		--background-modifier-accent: hsl(0,0%,100%,0.175);
+		--background-primary: transparent;
+
+		/* ACCENT COLORED TEXT AND LINK SETTINGS */
+		--text-brand: hsl(var(--accent-hsl));
+		--text-link: hsl(var(--accent-hsl));
+	}
+}
+
+/* SIDEBAR UND CHAT: durchsichtig und verschwommen wie der Hintergrund */
+.sidebar_pog62O {
+  backdrop-filter: blur(var(--app-blur)) saturate(100%) !important;
+}
+
+.chat_z_gUBg,
+.noChannel_RvzdCg {
+  backdrop-filter: blur(var(--app-blur)) saturate(100%) !important;
+}
+
+.chatTarget_FrbQJp {
+  backdrop-filter: blur(var(--popout-blur)) saturate(100%) !important;
+}
+
+/*
+ *
+ *  CLEAN ANIMATIONS & TRANSITIONS
+ *
+ */
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.popoutContainer_j9Vvzj,
+.root__KoJTP,
+.container_dvN-MP,
+.container_oDjP9R,
+.content_pog62O,
+.toolbar_hPmUPu,
+.popover_DpHsW6.popover_DpHsW6,
+.jumpToPresentBar_j9Vvzj,
+.newMessagesBar_j9Vvzj,
+.bd-modal-root,
+.bd-notice,
+.bd-notification,
+.popout_uFkqU2,
+.list_xu8B3s,
+.card_qCN-Ri,
+.cardPrimary_qCN-Ri,
+.cardWrapper_rh88Fa,
+.upsellContainer_KrGPlR,
+.dropsHelpText_e8af36,
+.promotionCard_d4883c,
+.container_hbPaoT,
+.descriptionContainer_hbPaoT,
+.container_x1LvFB,
+.container_SOY5H6,
+.container__23ba6,
+.container_cidbEB,
+.rowContainer-3t7486,
+.oauth2ModalWrapper__647f0 .content_2Zx6d1,
+.requiredPermissionsBanner_uarXY8,
+.optionBox_U8Q-Sg,
+.card__wH91U,
+.previewCard_PNf29Z,
+.actionButtons_Q2cxvN,
+.closeButton_QGyCSa,
+.closeButton_QGyCSa .buttonInner_zpnerZ,
+.container_aTnRjo,
+.standardSidebarView_jnk11m,
+.sidebar_pog62O,
+.chat_z_gUBg,
+.noChannel_RvzdCg,
+.chatTarget_FrbQJp,
+.container_9U6LUN,
+.container_g6VwXp,
+.content_g6VwXp,
+.activityPanel_pog62O,
+.container_ybUK7Z,
+.searchBar_i16Ad0,
+.wrapper_UcGqzv,
+.wrapper_ST_Y69,
+.channelTextArea_2x8-Qn,
+.quickswitcher_a1DYes .input_a1DYes,
+.connection_yX-kzH,
+.metadataContainer_yX-kzH,
+.session__956ff,
+.container_IQWzzZ,
+.container_lb1Q8G,
+.container__5b321,
+.box_qCRz2b,
+.box_L5c99o,
+.enableCard_T-SC9e,
+.accountProfileCard_a9178b,
+.credentialList__6c75d,
+.giftCard_20JRSQ,
+.prompt_pHGfKY,
+.optionButtonWrapper_87WSWY,
+.optionButton_87WSWY,
+.connectedAccountContainer_XvCt_s,
+.card_HizbhQ,
+.card_rH8mBz,
+.card_dgf5AJ,
+.listItem_eICevE,
+.container_oQmK1h,
+.pageBody_fTKmdS,
+.shop_Mqg79R,
+.shop_XBXDcd,
+.productCardContainer_UGbKo5,
+.channelRow_kU9idL,
+.authedAppV2_-8GDCL,
+.paymentPane_VuWkDZ,
+.payment_dlyOyM,
+.expandedInfo_dlyOyM,
+.peopleListItem_y75PxA,
+.container_zrUwGA,
+.messageListItem_SY_P2T + .wrapper_2i8Bfm,
+.divider_4TfzT5 + .wrapper_2i8Bfm,
+.wrapper_2i8Bfm {
+  transition: background-color var(--transition-time) var(--transition-type),
+              opacity var(--transition-time) var(--transition-type),
+              transform var(--transition-time) var(--transition-type),
+              box-shadow var(--transition-time) var(--transition-type),
+              border-color var(--transition-time) var(--transition-type) !important;
+}
+
+.popoutContainer_j9Vvzj,
+.root__KoJTP,
+.container_dvN-MP,
+.container_oDjP9R,
+.content_pog62O,
+.bd-modal-root,
+.bd-notice,
+.bd-notification,
+.popout_uFkqU2,
+.list_xu8B3s,
+.container_aTnRjo,
+.standardSidebarView_jnk11m {
+  animation: fadeInUp var(--transition-time) var(--transition-type) both !important;
+}
+
+.backdrop__78332,
+.scrim_od1dl1 {
+  transition: opacity var(--transition-time) var(--transition-type),
+              backdrop-filter var(--transition-time) var(--transition-type) !important;
+}
+
+.button_hfM7yP,
+.lookFilled_hfM7yP,
+.lookOutlined_hfM7yP,
+.lookLink_hfM7yP,
+.lookInverted_a299dc,
+.colorable_K9Xq13,
+.button_F7qvhY,
+.actionButton-2ae9DJ {
+  transition: transform 150ms cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              background-color var(--transition-time) var(--transition-type) !important;
+}
+.button_hfM7yP:hover,
+.lookFilled_hfM7yP:hover,
+.lookOutlined_hfM7yP:hover,
+.lookLink_hfM7yP:hover,
+.lookInverted_a299dc:hover,
+.colorable_K9Xq13:hover,
+.button_F7qvhY:hover,
+.actionButton-2ae9DJ:hover {
+  transform: scale(1.02);
+}
+
+.wrapper_2i8Bfm {
+  animation: fadeIn 250ms cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
